@@ -14,3 +14,6 @@ class TodoList:
 
     def count_tasks(self):
         return len(self.tasks)
+
+    def remove_task(self, name):
+        self.tasks.remove(name)

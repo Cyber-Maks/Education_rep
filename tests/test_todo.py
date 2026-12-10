@@ -36,5 +36,12 @@ class TestTodoList(unittest.TestCase):
         todo.add_tasks(["Python", "Docker"])
         self.assertEqual(todo.count_tasks(), 2)
 
+        # Проверка удаления задачи
+    def test_remove_task(self):
+        todo = TodoList()
+        todo.add_tasks(["Python", "Docker"])
+        todo.remove_task("Python")
+        self.assertEqual(todo.tasks, ["Docker"])
+
 if __name__ == "__main__":
     unittest.main()
