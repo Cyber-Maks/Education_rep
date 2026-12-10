@@ -1,6 +1,5 @@
 import unittest
-from refactoring.orders import Order, OrderService
-
+from refactoring.orders import Order
 
 class TestOrder(unittest.TestCase):
 
@@ -27,10 +26,6 @@ class TestOrder(unittest.TestCase):
             "total": 450
         })
 
-    # Проверка сервиса заказов
-    def test_order_service(self):
-        service = OrderService(self.order)
-        self.assertEqual(service.calculate_total(), 450)
 
     # Проверка размера скидки
     def test_discount(self):

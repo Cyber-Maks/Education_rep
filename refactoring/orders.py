@@ -45,10 +45,3 @@ class OrderReport:
         }
 
 
-class OrderService:
-
-    def __init__(self, order):
-        self.order = order
-
-    def calculate_total(self):
-        return self.order.calculate_total()
