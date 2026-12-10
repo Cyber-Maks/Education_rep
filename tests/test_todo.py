@@ -30,5 +30,11 @@ class TestTodoList(unittest.TestCase):
         with self.assertRaises(ValueError):
             todo.add_task("")
 
+        # Проверка количества задач
+    def test_count_tasks(self):
+        todo = TodoList()
+        todo.add_tasks(["Python", "Docker"])
+        self.assertEqual(todo.count_tasks(), 2)
+
 if __name__ == "__main__":
     unittest.main()

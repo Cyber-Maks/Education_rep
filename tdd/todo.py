@@ -7,3 +7,10 @@ class TodoList:
         if not name.strip():
             raise ValueError("Название задачи не может быть пустым")
         self.tasks.append(name)
+
+    def add_tasks(self, names):
+        for name in names:
+            self.add_task(name)
+
+    def count_tasks(self):
+        return len(self.tasks)
