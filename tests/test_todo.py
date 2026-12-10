@@ -9,6 +9,11 @@ class TestTodoList(unittest.TestCase):
         todo = TodoList()
         self.assertEqual(todo.tasks, [])
 
+        # Проверка добавления задачи
+    def test_add_task(self):
+        todo = TodoList()
+        todo.add_task("Изучить TDD")
+        self.assertEqual(todo.tasks, ["Изучить TDD"])
 
 if __name__ == "__main__":
     unittest.main()
