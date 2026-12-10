@@ -64,5 +64,13 @@ class TestTodoList(unittest.TestCase):
         todo.add_task("Python")
         self.assertFalse(todo.is_completed("Python"))
 
+        # Проверка повторного открытия задачи
+    def test_reopen_task(self):
+        todo = TodoList()
+        todo.add_task("Python")
+        todo.complete_task("Python")
+        todo.reopen_task("Python")
+        self.assertFalse(todo.is_completed("Python"))
+
 if __name__ == "__main__":
     unittest.main()
