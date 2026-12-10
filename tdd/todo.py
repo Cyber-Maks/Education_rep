@@ -13,6 +13,11 @@ class TodoList:
         for name in names:
             self.add_task(name)
 
+    def edit_task(self, old_name, new_name):
+        if old_name in self.tasks:
+            index = self.tasks.index(old_name)
+            self.tasks[index] = new_name
+
     def search_tasks(self, query):
         return [
             task for task in self.tasks
