@@ -13,6 +13,12 @@ class TodoList:
         for name in names:
             self.add_task(name)
 
+    def search_tasks(self, query):
+        return [
+            task for task in self.tasks
+            if query.lower() in task.lower()
+        ]
+
     def count_tasks(self):
         return len(self.tasks)
 

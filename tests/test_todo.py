@@ -4,6 +4,15 @@ from tdd.todo import TodoList
 
 class TestTodoList(unittest.TestCase):
 
+    # Проверка поиска задачи по названию
+    def test_search_tasks(self):
+        todo = TodoList()
+        todo.add_tasks(["Изучить Python", "Docker", "Git"])
+        self.assertEqual(
+            todo.search_tasks("python"),
+            ["Изучить Python"]
+        )
+
     # Проверка создания пустого списка задач
     def test_empty_list(self):
         todo = TodoList()
