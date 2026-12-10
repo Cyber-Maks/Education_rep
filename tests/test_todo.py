@@ -50,5 +50,14 @@ class TestTodoList(unittest.TestCase):
         todo.remove_task("Docker")
         self.assertEqual(todo.tasks, ["Python"])
 
+
+        # Проверка выполнения задачи
+    def test_complete_task(self):
+        todo = TodoList()
+        todo.add_task("Python")
+        todo.complete_task("Python")
+        self.assertIn("Python", todo.completed_tasks)
+
+
 if __name__ == "__main__":
     unittest.main()

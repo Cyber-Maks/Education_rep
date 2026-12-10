@@ -2,6 +2,7 @@ class TodoList:
 
     def __init__(self):
         self.tasks = []
+        self.completed_tasks = set()
     
     def add_task(self, name):
         if not name.strip():
@@ -19,4 +20,6 @@ class TodoList:
         if name in self.tasks:
             self.tasks.remove(name)
 
-    
+    def complete_task(self, name):
+        if name in self.tasks:
+            self.completed_tasks.add(name)
