@@ -4,23 +4,26 @@ class Order:
         self.items = items
         self.discount = 0.1
 
-    def calculate_total(self):
+    # Выделенный метод расчёта стоимости товаров
+    def calculate_subtotal(self):
         total = 0
 
         for item in self.items:
             total += item["price"] * item["quantity"]
 
-        discount = total * self.discount
-        total -= discount
+        return total
 
-        return round(total, 2)
+    def calculate_total(self):
+        total = self.calculate_subtotal()
+        discount = total * self.discount
+
+        return round(total - discount, 2)
 
     def generate_report(self):
-        total = 0
+        total = self.calculate_subtotal()
         quantity = 0
 
         for item in self.items:
-            total += item["price"] * item["quantity"]
             quantity += item["quantity"]
 
         discount = total * self.discount
@@ -40,3 +43,4 @@ class OrderService:
 
     def calculate_total(self):
         return self.order.calculate_total()
+
