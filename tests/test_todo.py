@@ -18,6 +18,15 @@ class TestTodoList(unittest.TestCase):
         todo = TodoList()
         self.assertEqual(todo.tasks, [])
 
+    # Проверка очистки списка задач
+    def test_clear_tasks(self):
+        todo = TodoList()
+        todo.add_tasks(["Python", "Docker"])
+        todo.complete_task("Python")
+        todo.clear_tasks()
+        self.assertEqual(todo.tasks, [])
+        self.assertEqual(todo.completed_tasks, set())
+
     # Проверка редактирования названия задачи
     def test_edit_task(self):
         todo = TodoList()

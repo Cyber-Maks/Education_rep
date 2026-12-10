@@ -18,6 +18,10 @@ class TodoList:
             index = self.tasks.index(old_name)
             self.tasks[index] = new_name
 
+    def clear_tasks(self):
+        self.tasks.clear()
+        self.completed_tasks.clear()
+
     def search_tasks(self, query):
         return [
             task for task in self.tasks
