@@ -72,5 +72,16 @@ class TestTodoList(unittest.TestCase):
         todo.reopen_task("Python")
         self.assertFalse(todo.is_completed("Python"))
 
+        # Проверка получения выполненных задач
+    def test_get_completed_tasks(self):
+        todo = TodoList()
+        todo.add_tasks(["Python", "Docker", "Git"])
+        todo.complete_task("Python")
+        todo.complete_task("Git")
+        self.assertEqual(
+            todo.get_completed_tasks(),
+            ["Python", "Git"]
+        )
+
 if __name__ == "__main__":
     unittest.main()

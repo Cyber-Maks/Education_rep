@@ -29,3 +29,10 @@ class TodoList:
 
     def reopen_task(self, name):
         self.completed_tasks.discard(name)
+
+
+    def get_completed_tasks(self):
+        return [
+            task for task in self.tasks
+            if self.is_completed(task)
+        ]
