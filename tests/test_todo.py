@@ -58,6 +58,11 @@ class TestTodoList(unittest.TestCase):
         todo.complete_task("Python")
         self.assertIn("Python", todo.completed_tasks)
 
+        # Проверка начального статуса задачи
+    def test_initial_task_status(self):
+        todo = TodoList()
+        todo.add_task("Python")
+        self.assertFalse(todo.is_completed("Python"))
 
 if __name__ == "__main__":
     unittest.main()

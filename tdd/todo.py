@@ -23,3 +23,6 @@ class TodoList:
     def complete_task(self, name):
         if name in self.tasks:
             self.completed_tasks.add(name)
+
+    def is_completed(self, name):
+        return name in self.completed_tasks
