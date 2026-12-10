@@ -43,5 +43,12 @@ class TestTodoList(unittest.TestCase):
         todo.remove_task("Python")
         self.assertEqual(todo.tasks, ["Docker"])
 
+        # Проверка удаления несуществующей задачи
+    def test_remove_missing_task(self):
+        todo = TodoList()
+        todo.add_task("Python")
+        todo.remove_task("Docker")
+        self.assertEqual(todo.tasks, ["Python"])
+
 if __name__ == "__main__":
     unittest.main()

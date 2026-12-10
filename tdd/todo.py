@@ -16,4 +16,7 @@ class TodoList:
         return len(self.tasks)
 
     def remove_task(self, name):
-        self.tasks.remove(name)
+        if name in self.tasks:
+            self.tasks.remove(name)
+
+    
