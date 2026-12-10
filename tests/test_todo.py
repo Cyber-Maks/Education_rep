@@ -24,5 +24,11 @@ class TestTodoList(unittest.TestCase):
             ["Изучить Python", "Настроить CI"]
         )
 
+        # Проверка запрета пустого названия
+    def test_empty_task_name(self):
+        todo = TodoList()
+        with self.assertRaises(ValueError):
+            todo.add_task("")
+
 if __name__ == "__main__":
     unittest.main()
