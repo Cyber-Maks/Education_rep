@@ -5,3 +5,7 @@ class TodoList:
     
     def add_task(self, name):
         self.tasks.append(name)
+
+
+    def add_tasks(self, names):
+        self.tasks.extend(names)

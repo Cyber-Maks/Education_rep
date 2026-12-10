@@ -15,5 +15,14 @@ class TestTodoList(unittest.TestCase):
         todo.add_task("Изучить TDD")
         self.assertEqual(todo.tasks, ["Изучить TDD"])
 
+        # Проверка добавления нескольких задач
+    def test_add_multiple_tasks(self):
+        todo = TodoList()
+        todo.add_tasks(["Изучить Python", "Настроить CI"])
+        self.assertEqual(
+            todo.tasks,
+            ["Изучить Python", "Настроить CI"]
+        )
+
 if __name__ == "__main__":
     unittest.main()
