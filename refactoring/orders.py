@@ -2,7 +2,17 @@ class Order:
 
     def __init__(self, items):
         self.items = items
-        self.discount = 0.1
+        self._discount = 0.1
+
+    # Получение размера скидки
+    @property
+    def discount(self):
+        return self._discount
+
+    # Установка размера скидки
+    @discount.setter
+    def discount(self, value):
+        self._discount = value
 
     def calculate_subtotal(self):
         total = 0
