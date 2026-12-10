@@ -83,5 +83,16 @@ class TestTodoList(unittest.TestCase):
             ["Python", "Git"]
         )
 
+        # Проверка получения невыполненных задач
+    def test_get_pending_tasks(self):
+        todo = TodoList()
+        todo.add_tasks(["Python", "Docker", "Git"])
+        todo.complete_task("Python")
+        self.assertEqual(
+            todo.get_pending_tasks(),
+            ["Docker", "Git"]
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

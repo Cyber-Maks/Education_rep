@@ -36,3 +36,9 @@ class TodoList:
             task for task in self.tasks
             if self.is_completed(task)
         ]
+
+    def get_pending_tasks(self):
+        return [
+            task for task in self.tasks
+            if not self.is_completed(task)
+        ]
